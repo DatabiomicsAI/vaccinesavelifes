@@ -20,7 +20,6 @@
     href="https://databiomics.com/vaccinesavelifes/"
   >
 
-  <!-- Antecipar conexão com o Streamlit -->
   <link
     rel="preconnect"
     href="https://vaccinesavelifes-databiomics.streamlit.app"
@@ -32,7 +31,6 @@
     href="//vaccinesavelifes-databiomics.streamlit.app"
   >
 
-  <!-- Mesmo fundo claro do aplicativo Streamlit -->
   <meta name="theme-color" content="#FFFFFF">
 
   <style>
@@ -48,29 +46,26 @@
       height: 100%;
       min-height: 100%;
       overflow: hidden;
-
       background: #FFFFFF;
       color-scheme: light;
     }
 
     /*
-      Tela temporária de carregamento.
-      Permanece sobre o iframe enquanto o Streamlit
-      termina sua inicialização visual.
+      Tela intermediária controlada pelo nosso domínio.
+      Ela permanece visível enquanto o Streamlit inicia.
     */
     #loading-screen {
       position: fixed;
       inset: 0;
-
       z-index: 9999;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
 
       width: 100vw;
       height: 100vh;
       height: 100dvh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
       background: #FFFFFF;
 
@@ -78,8 +73,8 @@
       visibility: visible;
 
       transition:
-        opacity 0.45s ease,
-        visibility 0.45s ease;
+        opacity 0.35s ease,
+        visibility 0.35s ease;
     }
 
     #loading-screen.finished {
@@ -89,14 +84,12 @@
     }
 
     /*
-      O iframe começa completamente invisível.
-      Isso impede que a tela inicial do Streamlit
-      seja mostrada durante a inicialização.
+      O iframe começa invisível.
+      Só é exibido depois que recebeu o evento load.
     */
     #vaccinesavelifes-app {
       position: fixed;
       inset: 0;
-
       z-index: 1;
 
       width: 100vw;
@@ -107,12 +100,14 @@
       padding: 0;
       border: 0;
 
+      display: block;
+
       background: #FFFFFF;
 
       opacity: 0;
       visibility: hidden;
 
-      transition: opacity 0.45s ease;
+      transition: opacity 0.35s ease;
     }
 
     #vaccinesavelifes-app.ready {
@@ -121,12 +116,11 @@
     }
 
     /*
-      Spinner discreto usando a mesma identidade
-      verde do aplicativo.
+      Spinner discreto.
     */
     .loader {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
 
       border: 3px solid rgba(11, 43, 80, 0.10);
       border-top-color: #16823B;
@@ -146,9 +140,6 @@
       }
     }
 
-    /*
-      Respeita usuários que desabilitam animações.
-    */
     @media (prefers-reduced-motion: reduce) {
       .loader {
         animation-duration: 1.5s;
@@ -175,7 +166,7 @@
   <iframe
     id="vaccinesavelifes-app"
     title="VaccineSaveLives"
-    src="https://vaccinesavelifes-databiomics.streamlit.app/?embed=true"
+    src="https://vaccinesavelifes-databiomics.streamlit.app/?embed=true&embed_options=hide_loading_screen&embed_options=light_theme"
     loading="eager"
     allow="clipboard-read; clipboard-write; web-share; microphone"
     referrerpolicy="strict-origin-when-cross-origin"
@@ -207,26 +198,23 @@
         });
       }
 
+      /*
+        O Streamlit já estará com o próprio skeleton
+        escondido via embed_options=hide_loading_screen.
+
+        Esperamos um curto intervalo após o load
+        para evitar mostrar uma pintura intermediária.
+      */
       iframe.addEventListener("load", () => {
-
-        /*
-          O evento load do iframe ocorre antes de o
-          Streamlit terminar toda a renderização interna.
-
-          Por isso esperamos 4,5 segundos adicionais.
-          Isso esconde a maior parte do "flash"
-          inicial do Streamlit.
-        */
         window.setTimeout(
           revealApplication,
-          4500
+          1800
         );
       });
 
       /*
-        Segurança:
-        se por alguma razão o evento load demorar demais,
-        mostramos o aplicativo depois de 15 segundos.
+        Fallback para evitar uma tela de carregamento eterna
+        em alguma condição de rede anormal.
       */
       window.setTimeout(
         revealApplication,
@@ -246,6 +234,23 @@
         visibility: visible;
       }
     </style>
+
+    <div
+      style="
+        padding: 30px;
+        font-family: Arial, sans-serif;
+        text-align: center;
+      "
+    >
+      JavaScript é necessário para abrir o VaccineSaveLives.
+      <br><br>
+
+      <a
+        href="https://vaccinesavelifes-databiomics.streamlit.app/"
+      >
+        Abrir VaccineSaveLives
+      </a>
+    </div>
   </noscript>
 
 </body>
