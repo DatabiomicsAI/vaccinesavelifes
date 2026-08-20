@@ -17,18 +17,18 @@
 
   <link
     rel="canonical"
-    href="https://databiomics.com/vaccinesavelifes/"
+    href="https://vaccinesavelifes.databiomics.com/"
   >
 
   <link
     rel="preconnect"
-    href="https://vaccinesavelives.streamlit.app/"
+    href="https://vaccinesavelives.streamlit.app"
     crossorigin
   >
 
   <link
     rel="dns-prefetch"
-    href="https://vaccinesavelives.streamlit.app/"
+    href="//vaccinesavelives.streamlit.app"
   >
 
   <meta name="theme-color" content="#FFFFFF">
@@ -51,8 +51,8 @@
     }
 
     /*
-      Tela intermediária controlada pelo nosso domínio.
-      Ela permanece visível enquanto o Streamlit inicia.
+      Tela intermediária controlada pelo domínio
+      vaccinesavelifes.databiomics.com.
     */
     #loading-screen {
       position: fixed;
@@ -84,8 +84,8 @@
     }
 
     /*
-      O iframe começa invisível.
-      Só é exibido depois que recebeu o evento load.
+      O iframe começa invisível e só aparece
+      após o carregamento inicial.
     */
     #vaccinesavelifes-app {
       position: fixed;
@@ -166,7 +166,7 @@
   <iframe
     id="vaccinesavelifes-app"
     title="VaccineSaveLives"
-    src="https://vaccinesavelifes-databiomics.streamlit.app/?embed=true&embed_options=hide_loading_screen&embed_options=light_theme"
+    src="https://vaccinesavelives.streamlit.app/?embed=true&embed_options=hide_loading_screen&embed_options=light_theme"
     loading="eager"
     allow="clipboard-read; clipboard-write; web-share; microphone"
     referrerpolicy="strict-origin-when-cross-origin"
@@ -199,11 +199,10 @@
       }
 
       /*
-        O Streamlit já estará com o próprio skeleton
-        escondido via embed_options=hide_loading_screen.
+        O app já usa embed=true e hide_loading_screen.
 
-        Esperamos um curto intervalo após o load
-        para evitar mostrar uma pintura intermediária.
+        Esperamos um curto intervalo após o evento load
+        para evitar exibir uma pintura intermediária.
       */
       iframe.addEventListener("load", () => {
         window.setTimeout(
@@ -213,8 +212,8 @@
       });
 
       /*
-        Fallback para evitar uma tela de carregamento eterna
-        em alguma condição de rede anormal.
+        Fallback para impedir carregamento infinito
+        em caso de comportamento anormal da rede.
       */
       window.setTimeout(
         revealApplication,
@@ -246,7 +245,8 @@
       <br><br>
 
       <a
-        href="https://vaccinesavelifes-databiomics.streamlit.app/"
+        href="https://vaccinesavelives.streamlit.app/"
+        rel="noopener noreferrer"
       >
         Abrir VaccineSaveLives
       </a>
